@@ -1699,11 +1699,15 @@ protected:
 
     void initializeCapsicumShoots();
 
+    uint buildCapsicumPlant( const helios::vec3 &base_position );
+
+    void initializeChillyShoots();
+
+    uint buildChillyPlant( const helios::vec3 &base_position );
+
     uint buildCucumber_Vine( const helios::vec3 &base_position );
 
     void initializeCucumber_VineShoots();
-
-    uint buildCapsicumPlant( const helios::vec3 &base_position );
 
     uint buildPotatoPlant( const helios::vec3 &base_position );
     

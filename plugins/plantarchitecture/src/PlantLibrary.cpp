@@ -43,6 +43,8 @@ uint PlantArchitecture::buildPlantInstanceFromLibrary( const helios::vec3 &base_
         plantID = buildBlueberryBush(base_position);
     }else if( current_plant_model == "capsicum" ) {
         plantID = buildCapsicumPlant(base_position);
+    }else if( current_plant_model == "chilly" ) {
+        plantID = buildChillyPlant(base_position);
     }else if( current_plant_model == "capsicum_trellis" ) {
         plantID = buildCapsicumTrellisPlant(base_position);
     }else if( current_plant_model == "cucumber_vine" ) {
@@ -172,6 +174,8 @@ void PlantArchitecture::initializeDefaultShoots( const std::string &plant_label 
         initializeBlueberryShoots();
     }else if( plant_label == "capsicum" ) {
         initializeCapsicumShoots();
+    }else if( plant_label == "chilly" ) {
+        initializeChillyShoots();
     }else if( plant_label == "capsicum_trellis" ) {
         initializeCapsicumTrellisShoots();
     }else if( plant_label == "cucumber_vine" ) {
@@ -1284,6 +1288,143 @@ uint PlantArchitecture::buildCapsicumPlant(const helios::vec3 &base_position) {
     return plantID;
 
 }
+
+//////
+void PlantArchitecture::initializeChillyShoots() {
+    // references - https://agricultureguruji.com/capsicum-cultivation-in-polyhouse/
+
+
+    // ---- Leaf Prototype ---- //
+
+    LeafPrototype leaf_prototype(context_ptr->getRandomGenerator());
+    leaf_prototype.leaf_texture_file[0] = "plugins/plantarchitecture/assets/textures/CapsicumLeaf.png";
+    leaf_prototype.leaf_aspect_ratio = 0.45f;
+    leaf_prototype.midrib_fold_fraction = 0.1f;
+    leaf_prototype.longitudinal_curvature.uniformDistribution(-0.15, -0.05f);
+    leaf_prototype.lateral_curvature = -0.15f;
+    leaf_prototype.wave_period = 0.35f;
+    leaf_prototype.wave_amplitude = 0.0f;
+    leaf_prototype.subdivisions = 5;
+    leaf_prototype.unique_prototypes = 5;
+
+    // ---- Phytomer Parameters ---- //
+
+    PhytomerParameters phytomer_parameters(context_ptr->getRandomGenerator());
+
+    phytomer_parameters.internode.pitch = 10;
+    phytomer_parameters.internode.phyllotactic_angle.uniformDistribution(137.5-10, 137.5+10);
+    phytomer_parameters.internode.radius_initial = 0.001;
+    phytomer_parameters.internode.color = make_RGBcolor(0.213, 0.270, 0.056);
+    phytomer_parameters.internode.length_segments = 1;
+
+    phytomer_parameters.petiole.petioles_per_internode = 1;
+    phytomer_parameters.petiole.pitch.uniformDistribution(-60, -40);
+    phytomer_parameters.petiole.radius = 0.0001;
+    phytomer_parameters.petiole.length = 0.0001;
+    phytomer_parameters.petiole.taper = 1;
+    phytomer_parameters.petiole.curvature = 0;
+    phytomer_parameters.petiole.color = phytomer_parameters.internode.color;
+    phytomer_parameters.petiole.length_segments = 1;
+
+    phytomer_parameters.leaf.leaves_per_petiole = 1;
+    phytomer_parameters.leaf.pitch = 0;
+    phytomer_parameters.leaf.yaw = 10;
+    phytomer_parameters.leaf.roll = 0;
+    phytomer_parameters.leaf.prototype_scale.uniformDistribution(0.06,0.1);
+    phytomer_parameters.leaf.prototype = leaf_prototype;
+
+    phytomer_parameters.peduncle.length = 0.01;
+    phytomer_parameters.peduncle.radius = 0.001;
+    phytomer_parameters.peduncle.pitch.uniformDistribution(10,30);
+    phytomer_parameters.peduncle.roll = 0;
+    phytomer_parameters.peduncle.curvature = -700;
+    phytomer_parameters.peduncle.color = phytomer_parameters.internode.color;
+    phytomer_parameters.peduncle.length_segments = 3;
+    phytomer_parameters.peduncle.radial_subdivisions = 6;
+
+    phytomer_parameters.inflorescence.flowers_per_peduncle = 1;
+    phytomer_parameters.inflorescence.pitch = 20;
+    phytomer_parameters.inflorescence.roll.uniformDistribution(-30,30);
+
+
+   //stick this portion of code for spherical fruits and flwers
+    phytomer_parameters.inflorescence.flower_prototype_scale = 0.005;
+    phytomer_parameters.inflorescence.flower_prototype_function = SphereFlowerPrototype; //proxy flowers
+    phytomer_parameters.inflorescence.fruit_prototype_scale.uniformDistribution(0.015,0.025);
+    phytomer_parameters.inflorescence.fruit_prototype_function = SphereFruitPrototype;  //proxy fruits as capsicumproto function throws an error couldnt find file
+    phytomer_parameters.inflorescence.fruit_gravity_factor_fraction = 0.9;
+    phytomer_parameters.inflorescence.unique_prototypes = 10;
+    ////// till here
+
+
+
+    PhytomerParameters phytomer_parameters_secondary = phytomer_parameters;
+
+    // ---- Shoot Parameters ---- //
+
+    ShootParameters shoot_parameters(context_ptr->getRandomGenerator());
+    shoot_parameters.phytomer_parameters = phytomer_parameters;
+    shoot_parameters.phytomer_parameters.phytomer_creation_function = CapsicumPhytomerCreationFunction;
+
+    shoot_parameters.max_nodes = 15; //was 30 earlier
+    shoot_parameters.insertion_angle_tip = 30;  //CHANGED FROM 30
+    shoot_parameters.insertion_angle_decay_rate = 0;
+    shoot_parameters.internode_length_max = 0.045;
+    shoot_parameters.internode_length_min = 0.0;
+    shoot_parameters.internode_length_decay_rate = 0;
+    shoot_parameters.base_roll = 90;
+    shoot_parameters.base_yaw.uniformDistribution(-20,20);
+    shoot_parameters.gravitropic_curvature = 1100;  //CHANGED TO MORE UPRIGHT CURVING GROWTH
+    shoot_parameters.tortuosity = 3;
+
+    shoot_parameters.phyllochron_min = 5;   //SLOWED DOWN FROM 3
+    shoot_parameters.elongation_rate_max = 0.1;
+    shoot_parameters.girth_area_factor = 2.f;
+    shoot_parameters.vegetative_bud_break_time = 30;  //ideally this should only delay the growth
+    shoot_parameters.vegetative_bud_break_probability_min = 0.5;
+    shoot_parameters.vegetative_bud_break_probability_decay_rate = 0;
+    shoot_parameters.flower_bud_break_probability = 0.25;
+    shoot_parameters.fruit_set_probability = 0.5;
+    shoot_parameters.flowers_require_dormancy = false;
+    shoot_parameters.growth_requires_dormancy = false;
+    shoot_parameters.determinate_shoot_growth = true;
+
+    shoot_parameters.defineChildShootTypes({"secondary"},{1.0});
+
+    defineShootType("mainstem",shoot_parameters);
+
+    ShootParameters shoot_parameters_secondary = shoot_parameters;
+    shoot_parameters_secondary.phytomer_parameters = phytomer_parameters_secondary;
+    shoot_parameters_secondary.max_nodes = 4;
+    shoot_parameters_secondary.phyllochron_min = 6;
+    shoot_parameters_secondary.vegetative_bud_break_probability_min = 0.2;
+
+    defineShootType( "secondary", shoot_parameters_secondary);
+
+}
+
+uint PlantArchitecture::buildChillyPlant(const helios::vec3 &base_position) {
+
+    if (shoot_types.empty()) {
+        //automatically initialize capsicum plant shoots
+        initializeCapsicumShoots();
+    }
+
+    uint plantID = addPlantInstance(base_position, 0);
+
+    AxisRotation base_rotation = make_AxisRotation(0, context_ptr->randu(0.f, 2.f * M_PI), context_ptr->randu(0.f, 2.f * M_PI));
+    uint uID_stem = addBaseStemShoot(plantID, 1, base_rotation, 0.002, shoot_types.at("mainstem").internode_length_max.val(), 0.01, 0.01, 0, "mainstem");
+
+    breakPlantDormancy(plantID);
+
+    setPlantPhenologicalThresholds(plantID, 0, 120, 20, 10, 14, 1000, false);
+
+    plant_instances.at(plantID).max_age = 195;
+
+    return plantID;
+
+}
+
 
 ////
 void PlantArchitecture::initializePotatoShoots() {
