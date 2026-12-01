@@ -43,10 +43,10 @@ int main(){
 
    PlantArchitecture plantarchitecture(&context); 
    //plantarchitecture.optionalOutputObjectData("rank");
-   plantarchitecture.loadPlantModelFromLibrary("blueberry");
+   plantarchitecture.loadPlantModelFromLibrary("capsicum");
     //plantarchitecture.enableGroundClipping(); //for a custom ground height, pass the height as argument
    int UUID_crop = plantarchitecture.buildPlantInstanceFromLibrary(nullorigin,0);
-   plantarchitecture.advanceTime(365);
+   plantarchitecture.advanceTime(175);
 
    //////////////
     float height = plantarchitecture.getPlantHeight(UUID_crop);

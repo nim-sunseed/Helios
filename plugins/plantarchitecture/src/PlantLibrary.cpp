@@ -1210,7 +1210,7 @@ void PlantArchitecture::initializeCapsicumShoots() {
    //stick this portion of code for spherical fruits and flwers
     phytomer_parameters.inflorescence.flower_prototype_scale = 0.005;
     phytomer_parameters.inflorescence.flower_prototype_function = SphereFlowerPrototype; //proxy flowers
-    phytomer_parameters.inflorescence.fruit_prototype_scale.uniformDistribution(0.01,0.05);
+    phytomer_parameters.inflorescence.fruit_prototype_scale.uniformDistribution(0.015,0.025);
     phytomer_parameters.inflorescence.fruit_prototype_function = SphereFruitPrototype;  //proxy fruits as capsicumproto function throws an error couldnt find file
     phytomer_parameters.inflorescence.fruit_gravity_factor_fraction = 0.9;
     phytomer_parameters.inflorescence.unique_prototypes = 10;
