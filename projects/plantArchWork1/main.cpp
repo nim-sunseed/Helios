@@ -42,8 +42,8 @@ int main(){
    /// plant architecture plugin here
 
    PlantArchitecture plantarchitecture(&context); 
-   //plantarchitecture.optionalOutputObjectData("rank");
-   plantarchitecture.loadPlantModelFromLibrary("chilly");
+   //plantarchitecture.optionalOutputObjectData("basil");
+   plantarchitecture.loadPlantModelFromLibrary("basil");
     //plantarchitecture.enableGroundClipping(); //for a custom ground height, pass the height as argument
    int UUID_crop = plantarchitecture.buildPlantInstanceFromLibrary(nullorigin,0);
    plantarchitecture.advanceTime(275);

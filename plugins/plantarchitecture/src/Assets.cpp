@@ -1032,6 +1032,40 @@ void TomatoPhytomerCreationFunction( std::shared_ptr<Phytomer> phytomer, uint sh
 
 }
 
+
+void CabbagePhytomerCreationFunction(std::shared_ptr<Phytomer> phytomer, uint shoot_node_index, uint parent_shoot_node_index, uint shoot_max_nodes, float plant_age) {
+
+    // float leaf_pitch = 30 + shoot_node_index * 2.5;
+    // float leaf_pitch = 30.f + static_cast<float>(phytomer->shoot_index.x) * 2.5f;
+    float leaf_pitch = 120.f - static_cast<float>(phytomer->shoot_index.x) * 3.f;
+
+    // phytomer->petiole_pitch(leaf_pitch);
+
+    // phytomer->petiole_pitch.at(0) = deg2rad(leaf_pitch);
+    // float pitch_adjustment = deg2rad(leaf_pitch) - phytomer->float(petiole_pitch.at(0));
+
+    float pitch_adjustment = deg2rad(leaf_pitch) - phytomer->petiole_pitch;
+    phytomer->rotatePetiole(0, make_AxisRotation(pitch_adjustment, deg2rad(30.f), 0.f));
+    
+}
+
+void CauliflowerPhytomerCreationFunction(std::shared_ptr<Phytomer> phytomer, uint shoot_node_index, uint parent_shoot_node_index, uint shoot_max_nodes, float plant_age) {
+
+    // float leaf_pitch = 30 + shoot_node_index * 2.5;
+    // float leaf_pitch = 30.f + static_cast<float>(phytomer->shoot_index.x) * 2.5f;
+    float leaf_pitch = 105.f - static_cast<float>(phytomer->shoot_index.x) * 3.f;
+
+    // phytomer->petiole_pitch(leaf_pitch);
+
+    // phytomer->petiole_pitch.at(0) = deg2rad(leaf_pitch);
+    // float pitch_adjustment = deg2rad(leaf_pitch) - phytomer->float(petiole_pitch.at(0));
+
+    float pitch_adjustment = deg2rad(leaf_pitch) - phytomer->petiole_pitch;
+    phytomer->rotatePetiole(0, make_AxisRotation(pitch_adjustment, deg2rad(60.f), 0.f));
+    
+}
+
+
 void CherryTomatoPhytomerCreationFunction( std::shared_ptr<Phytomer> phytomer, uint shoot_node_index, uint parent_shoot_node_index, uint shoot_max_nodes, float plant_age ){
 
     if( shoot_node_index<8 || phytomer->rank>1 ){  // WAS EARLIER 8

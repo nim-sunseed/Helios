@@ -872,6 +872,8 @@ public:
 
     void rotateLeaf( uint petiole_index, uint leaf_index, const AxisRotation &rotation );
 
+    void rotatePetiole(uint petiole_index, const AxisRotation &rotation);
+    
     void setVegetativeBudState( BudState state );
 
     void setVegetativeBudState(BudState state, uint petiole_index, uint bud_index);
@@ -900,6 +902,7 @@ public:
     std::vector<std::vector<float>> petiole_radii; //first index is petiole within internode, second index is segment within petiole
     std::vector<float> petiole_length; //index is petiole within internode
     float petiole_pitch;
+    std::vector<helios::vec3> petiole_rotation_axis;
     float petiole_curvature;
     std::vector<std::vector<float>> leaf_size_max; //first index is petiole within internode, second index is leaf within petiole
     std::vector<std::vector<AxisRotation>> leaf_rotation; //first index is petiole within internode, second index is leaf within petiole
@@ -1684,6 +1687,10 @@ protected:
     void initializeBasilShoots();
 
     uint buildBasilPlant( const helios::vec3 &base_position );
+    
+    void initializeBasilnewShoots();
+
+    uint buildBasilnewPlant( const helios::vec3 &base_position );
 
     void initializeBindweedShoots();
 
@@ -1708,6 +1715,10 @@ protected:
     uint buildCucumber_Vine( const helios::vec3 &base_position );
 
     void initializeCucumber_VineShoots();
+
+    uint buildCucumber_Vinenew( const helios::vec3 &base_position );
+
+    void initializeCucumber_VinenewShoots();
 
     uint buildPotatoPlant( const helios::vec3 &base_position );
     
@@ -1773,6 +1784,14 @@ protected:
 
     uint buildButterLettucePlant(const helios::vec3 &base_position );
     
+    void initializeCabbageShoots();
+
+    uint buildCabbagePlant(const helios::vec3 &base_position);
+
+    void initializeCauliflowerShoots();
+
+    uint buildCauliflowerPlant(const helios::vec3 &base_position);
+    
     void initializeRomaineLettuceShoots();
 
     uint buildRomaineLettucePlant(const helios::vec3 &base_position );
@@ -1804,6 +1823,10 @@ protected:
     void initializeTomatoShoots();
 
     uint buildTomatoPlant( const helios::vec3 &base_position );
+    
+    void initializeTomatonewShoots();
+
+    uint buildTomatonewPlant( const helios::vec3 &base_position );
 
     void initializeCherryTomatoShoots();
 
@@ -1812,6 +1835,10 @@ protected:
     void initializeTurmericShoots();
 
     uint buildTurmericPlant( const helios::vec3 &base_position );
+    
+    void initializeSpinachShoots();
+
+    uint buildSpinachPlant( const helios::vec3 &base_position );
 
     void initializeWalnutTreeShoots();
 

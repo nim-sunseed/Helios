@@ -877,6 +877,9 @@ Phytomer::Phytomer(const PhytomerParameters &params, Shoot *parent_shoot, uint p
     petiole_length.resize(phytomer_parameters.petiole.petioles_per_internode);
     petiole_vertices.resize(phytomer_parameters.petiole.petioles_per_internode);
     petiole_radii.resize(phytomer_parameters.petiole.petioles_per_internode);
+    
+    petiole_rotation_axis.resize(phytomer_parameters.petiole.petioles_per_internode);
+    
     std::vector<float> dr_petiole(phytomer_parameters.petiole.petioles_per_internode);
     std::vector<float> dr_petiole_max(phytomer_parameters.petiole.petioles_per_internode);
     for (int p = 0; p < phytomer_parameters.petiole.petioles_per_internode; p++) {
@@ -1071,6 +1074,8 @@ Phytomer::Phytomer(const PhytomerParameters &params, Shoot *parent_shoot, uint p
             petiole_rotation_axis_actual = rotatePointAboutLine(petiole_rotation_axis_actual, nullorigin, internode_axis, budrot );
         }
 
+        this->petiole_rotation_axis.at(petiole) = petiole_rotation_axis_actual;
+        
         petiole_vertices.at(petiole).at(0) = phytomer_internode_vertices.back();
 
         for (int j = 1; j <= Ndiv_petiole_length; j++) {
@@ -1553,6 +1558,72 @@ void Phytomer::rotateLeaf(uint petiole_index, uint leaf_index, const AxisRotatio
     if( yaw!=0.f ) {
         context_ptr->rotateObject(leaf_objIDs.at(petiole_index).at(leaf_index), yaw, leaf_bases.at(petiole_index).at(leaf_index), {0, 0, 1});
         leaf_rotation.at(petiole_index).at(leaf_index).yaw += yaw;
+    }
+}
+
+void Phytomer::rotatePetiole(uint petiole_index, const AxisRotation &rotation) {
+    if (petiole_index >= petiole_vertices.size()) {
+        helios_runtime_error("ERROR (PlantArchitecture::Phytomer::rotatePetiole): Invalid petiole index.");
+    }
+    if (petiole_vertices.at(petiole_index).empty()) {
+        return;
+    }
+    if (rotation.pitch == 0.f && rotation.yaw == 0.f && rotation.roll == 0.f) {
+        return;
+    }
+
+    const vec3 base = petiole_vertices.at(petiole_index).at(0);
+    const vec3 internode_axis = getInternodeAxisVector(1.f);
+
+    auto applyRotation = [this, petiole_index, &base](float angle, const vec3 &axis) {
+        if (angle == 0.f) {
+            return;
+        }
+
+        if (petiole_index < petiole_objIDs.size()) {
+            for (uint objID : petiole_objIDs.at(petiole_index)) {
+                context_ptr->rotateObject(objID, angle, base, axis);
+            }
+        }
+        if (petiole_index < leaf_objIDs.size()) {
+            for (uint objID : leaf_objIDs.at(petiole_index)) {
+                context_ptr->rotateObject(objID, angle, base, axis);
+            }
+        }
+
+        for (auto &vertex : petiole_vertices.at(petiole_index)) {
+            vertex = rotatePointAboutLine(vertex, base, axis, angle);
+        }
+        if (petiole_index < leaf_bases.size()) {
+            for (auto &leaf_base : leaf_bases.at(petiole_index)) {
+                leaf_base = rotatePointAboutLine(leaf_base, base, axis, angle);
+            }
+        }
+    };
+
+    if (rotation.pitch != 0.f && petiole_index < petiole_rotation_axis.size()) {
+        vec3 pitch_axis = petiole_rotation_axis.at(petiole_index);
+        if (pitch_axis.magnitude() > 1e-6f) {
+            pitch_axis.normalize();
+            applyRotation(std::abs(rotation.pitch), pitch_axis);
+            petiole_pitch += std::abs(rotation.pitch);
+        }
+    }
+
+    if (rotation.yaw != 0.f) {
+        vec3 yaw_axis = internode_axis;
+        if (yaw_axis.magnitude() > 1e-6f) {
+            yaw_axis.normalize();
+            applyRotation(rotation.yaw, yaw_axis);
+        }
+    }
+
+    if (rotation.roll != 0.f) {
+        vec3 roll_axis = getPetioleAxisVector(1.f, petiole_index);
+        if (roll_axis.magnitude() > 1e-6f) {
+            roll_axis.normalize();
+            applyRotation(rotation.roll, roll_axis);
+        }
     }
 }
 

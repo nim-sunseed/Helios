@@ -49,12 +49,20 @@ uint PlantArchitecture::buildPlantInstanceFromLibrary( const helios::vec3 &base_
         plantID = buildCapsicumTrellisPlant(base_position);
     }else if( current_plant_model == "cucumber_vine" ) {
         plantID = buildCucumber_Vine(base_position);
+    }else if( current_plant_model == "cucumber_vinenew" ) {
+        plantID = buildCucumber_Vinenew(base_position);
     }else if( current_plant_model == "bean" ) {
         plantID = buildBeanPlant(base_position);
     }else if( current_plant_model == "basil" ) {
         plantID = buildBasilPlant(base_position);
+    }else if( current_plant_model == "basilnew" ) {
+        plantID = buildBasilnewPlant(base_position);
     }else if( current_plant_model == "cheeseweed" ) {
         plantID = buildCheeseweedPlant(base_position);
+    }else if( current_plant_model == "cabbage" ) {
+        plantID = buildCabbagePlant(base_position);
+    }else if( current_plant_model == "cauliflower" ) {
+        plantID = buildCauliflowerPlant(base_position);  
     }else if( current_plant_model == "cowpea" ) {
         plantID = buildCowpeaPlant(base_position);
     }else if( current_plant_model == "dragonfruit" ) {
@@ -97,12 +105,16 @@ uint PlantArchitecture::buildPlantInstanceFromLibrary( const helios::vec3 &base_
         plantID = buildSugarbeetPlant(base_position);
     }else if( current_plant_model == "tomato" ) {
         plantID = buildTomatoPlant(base_position);
+    }else if( current_plant_model == "tomatonew" ) {
+        plantID = buildTomatonewPlant(base_position);
     }else if( current_plant_model == "potato" ) {
         plantID = buildPotatoPlant(base_position);
     }else if( current_plant_model == "cherrytomato" ) {
         plantID = buildCherryTomatoPlant(base_position);
     }else if( current_plant_model == "turmeric" ) {
         plantID = buildTurmericPlant(base_position);
+    }else if( current_plant_model == "spinach" ) {
+        plantID = buildSpinachPlant(base_position);
     }else if( current_plant_model == "walnut" ) {
         plantID = buildWalnutTree(base_position);
     }else if( current_plant_model == "wheat" ) {
@@ -170,16 +182,24 @@ void PlantArchitecture::initializeDefaultShoots( const std::string &plant_label 
         initializeBeanShoots();
     }else if( plant_label == "basil" ) {
         initializeBasilShoots();
+    }else if( plant_label == "basilnew" ) {
+        initializeBasilnewShoots();    
     }else if( plant_label == "blueberry" ) {
         initializeBlueberryShoots();
     }else if( plant_label == "capsicum" ) {
         initializeCapsicumShoots();
+    }else if( plant_label == "cabbage" ) {
+        initializeCabbageShoots();    
+    }else if( plant_label == "cauliflower" ) {
+        initializeCauliflowerShoots();    
     }else if( plant_label == "chilly" ) {
         initializeChillyShoots();
     }else if( plant_label == "capsicum_trellis" ) {
         initializeCapsicumTrellisShoots();
     }else if( plant_label == "cucumber_vine" ) {
         initializeCucumber_VineShoots();
+    }else if( plant_label == "cucumber_vinenew" ) {
+        initializeCucumber_VinenewShoots();
     }else if( plant_label == "cheeseweed" ) {
         initializeCheeseweedShoots();
     }else if( plant_label == "cowpea" ) {
@@ -226,10 +246,14 @@ void PlantArchitecture::initializeDefaultShoots( const std::string &plant_label 
         initializeSugarbeetShoots();
     }else if( plant_label == "tomato" ) {
         initializeTomatoShoots();
+    }else if( plant_label == "tomatonew" ) {
+        initializeTomatonewShoots();
     }else if( plant_label == "cherrytomato" ) {
         initializeCherryTomatoShoots();
     }else if( plant_label == "turmeric" ) {
         initializeTurmericShoots();
+    }else if( plant_label == "spinach" ) {
+        initializeSpinachShoots();
     }else if( plant_label == "walnut" ) {
         initializeWalnutTreeShoots();
     }else if( plant_label == "wheat" ) {
@@ -661,7 +685,132 @@ uint PlantArchitecture::buildAsparagusPlant(const helios::vec3 &base_position) {
     return plantID;
 
 }
+//---------------basilnew--
 
+void PlantArchitecture::initializeBasilnewShoots() {
+
+    // ---- Leaf Prototype ---- //
+
+    LeafPrototype leaf_prototype(context_ptr->getRandomGenerator());
+    leaf_prototype.leaf_texture_file[0] = "plugins/plantarchitecture/assets/textures/BasilLeaf.png";
+    leaf_prototype.leaf_aspect_ratio = 0.45f;
+    leaf_prototype.midrib_fold_fraction = 0.1f;
+    leaf_prototype.longitudinal_curvature.uniformDistribution(-0.15f, -0.05f);
+    leaf_prototype.lateral_curvature = -0.25f;
+    leaf_prototype.wave_period = 0.25f;
+    leaf_prototype.wave_amplitude = 0.0f;
+    leaf_prototype.subdivisions = 4;
+    leaf_prototype.unique_prototypes = 5;
+
+    // ---- Phytomer Parameters ---- //
+
+    PhytomerParameters phytomer_parameters(context_ptr->getRandomGenerator());
+
+    phytomer_parameters.internode.pitch = 10;
+    phytomer_parameters.internode.phyllotactic_angle = 90;
+    phytomer_parameters.internode.radius_initial = 0.00125;
+    phytomer_parameters.internode.color = make_RGBcolor(0.220, 0.280, 0.056);
+    phytomer_parameters.internode.length_segments = 1;
+
+    phytomer_parameters.petiole.petioles_per_internode = 2;
+    phytomer_parameters.petiole.pitch.uniformDistribution(-60, -45);
+    phytomer_parameters.petiole.radius = 0.0001;
+    phytomer_parameters.petiole.length = 0.0001;
+    phytomer_parameters.petiole.taper = 1;
+    phytomer_parameters.petiole.curvature = 0;
+    phytomer_parameters.petiole.color = phytomer_parameters.internode.color;
+    phytomer_parameters.petiole.length_segments = 1;
+
+    phytomer_parameters.leaf.leaves_per_petiole = 1;
+    phytomer_parameters.leaf.pitch = 0;
+    phytomer_parameters.leaf.yaw = 15;
+    phytomer_parameters.leaf.roll = 10;
+    phytomer_parameters.leaf.prototype_scale.uniformDistribution(0.10, 0.15);
+    phytomer_parameters.leaf.prototype = leaf_prototype;
+
+    phytomer_parameters.peduncle.length = 0.01;
+    phytomer_parameters.peduncle.radius = 0.001;
+    phytomer_parameters.peduncle.pitch.uniformDistribution(10, 35);
+    phytomer_parameters.peduncle.roll = 0;
+    phytomer_parameters.peduncle.curvature = -600;
+    phytomer_parameters.peduncle.color = phytomer_parameters.internode.color;
+    phytomer_parameters.peduncle.length_segments = 3;
+    phytomer_parameters.peduncle.radial_subdivisions = 6;
+
+    phytomer_parameters.inflorescence.flowers_per_peduncle = 5;
+    phytomer_parameters.inflorescence.pitch = 30;
+    phytomer_parameters.inflorescence.roll.uniformDistribution(-30, 30);
+    phytomer_parameters.inflorescence.flower_prototype_scale = 0.02f;
+    phytomer_parameters.inflorescence.flower_prototype_function = AlmondFlowerPrototype;
+    phytomer_parameters.inflorescence.unique_prototypes = 10;
+
+    PhytomerParameters phytomer_parameters_secondary = phytomer_parameters;
+
+    // ---- Shoot Parameters ---- //
+
+    ShootParameters shoot_parameters(context_ptr->getRandomGenerator());
+    shoot_parameters.phytomer_parameters = phytomer_parameters;
+    shoot_parameters.phytomer_parameters.phytomer_creation_function = BasilPhytomerCreationFunction;
+
+    shoot_parameters.max_nodes = 15;
+    shoot_parameters.insertion_angle_tip = 40;
+    shoot_parameters.insertion_angle_decay_rate = 0;
+    shoot_parameters.internode_length_max = 0.04;
+    shoot_parameters.internode_length_min = 0.005;
+    shoot_parameters.internode_length_decay_rate = 0;
+    shoot_parameters.base_roll = 90;
+    shoot_parameters.base_yaw.uniformDistribution(-20, 20);
+    shoot_parameters.gravitropic_curvature = 600;
+    shoot_parameters.tortuosity = 3;
+
+    shoot_parameters.phyllochron_min = 5;
+    shoot_parameters.elongation_rate_max = 0.15;
+    shoot_parameters.girth_area_factor = 2.f;
+    shoot_parameters.vegetative_bud_break_probability_min = 0.33;
+    shoot_parameters.vegetative_bud_break_probability_decay_rate = -.4;
+    shoot_parameters.flower_bud_break_probability = 0.5;
+    shoot_parameters.fruit_set_probability = 0.;
+    shoot_parameters.flowers_require_dormancy = false;
+    shoot_parameters.growth_requires_dormancy = false;
+    shoot_parameters.determinate_shoot_growth = true;
+
+    shoot_parameters.defineChildShootTypes({"secondary"}, {1.0});
+
+    defineShootType("mainstem", shoot_parameters);
+
+    ShootParameters shoot_parameters_secondary = shoot_parameters;
+    shoot_parameters_secondary.phytomer_parameters = phytomer_parameters_secondary;
+    shoot_parameters_secondary.max_nodes = 5;
+    shoot_parameters_secondary.phyllochron_min = 6;
+    shoot_parameters_secondary.vegetative_bud_break_probability_min = 0.05;
+    shoot_parameters_secondary.vegetative_bud_break_probability_decay_rate = -.4;
+
+    defineShootType("secondary", shoot_parameters_secondary);
+}
+
+uint PlantArchitecture::buildBasilnewPlant(const helios::vec3 &base_position) {
+
+    if (shoot_types.empty()) {
+        // Initialize Basil plant shoots
+        initializeBasilnewShoots();
+    }
+
+    uint plantID = addPlantInstance(base_position, 0);
+
+    AxisRotation base_rotation = make_AxisRotation(0, context_ptr->randu(0.f, 2.f * M_PI), context_ptr->randu(0.f, 2.f * M_PI));
+    uint uID_stem = addBaseStemShoot(plantID, 4, base_rotation, 0.002, shoot_types.at("mainstem").internode_length_max.val(), 1, 1, 0, "mainstem");
+
+    breakPlantDormancy(plantID);
+
+    setPlantPhenologicalThresholds(plantID, 0, -1, -1, -1, -1, 1000, false);
+
+    plant_instances.at(plantID).max_age = 75;
+
+    return plantID;
+}
+
+
+//-------
 void PlantArchitecture::initializeBasilShoots() {
 
     // ---- Leaf Prototype ---- //
@@ -1350,8 +1499,8 @@ void PlantArchitecture::initializeChillyShoots() {
    //stick this portion of code for spherical fruits and flwers
     phytomer_parameters.inflorescence.flower_prototype_scale = 0.005;
     phytomer_parameters.inflorescence.flower_prototype_function = SphereFlowerPrototype; //proxy flowers
-    phytomer_parameters.inflorescence.fruit_prototype_scale.uniformDistribution(0.015,0.025);
-    phytomer_parameters.inflorescence.fruit_prototype_function = SphereFruitPrototype;  //proxy fruits as capsicumproto function throws an error couldnt find file
+    phytomer_parameters.inflorescence.fruit_prototype_scale.uniformDistribution(0.005,0.008);
+    phytomer_parameters.inflorescence.fruit_prototype_function = ElongFruitPrototype;  //proxy fruits as capsicumproto function throws an error couldnt find file
     phytomer_parameters.inflorescence.fruit_gravity_factor_fraction = 0.9;
     phytomer_parameters.inflorescence.unique_prototypes = 10;
     ////// till here
@@ -1384,7 +1533,7 @@ void PlantArchitecture::initializeChillyShoots() {
     shoot_parameters.vegetative_bud_break_probability_min = 0.5;
     shoot_parameters.vegetative_bud_break_probability_decay_rate = 0;
     shoot_parameters.flower_bud_break_probability = 0.25;
-    shoot_parameters.fruit_set_probability = 0.5;
+    shoot_parameters.fruit_set_probability = 0.9;
     shoot_parameters.flowers_require_dormancy = false;
     shoot_parameters.growth_requires_dormancy = false;
     shoot_parameters.determinate_shoot_growth = true;
@@ -1407,7 +1556,7 @@ uint PlantArchitecture::buildChillyPlant(const helios::vec3 &base_position) {
 
     if (shoot_types.empty()) {
         //automatically initialize capsicum plant shoots
-        initializeCapsicumShoots();
+        initializeChillyShoots();
     }
 
     uint plantID = addPlantInstance(base_position, 0);
@@ -1427,6 +1576,132 @@ uint PlantArchitecture::buildChillyPlant(const helios::vec3 &base_position) {
 
 
 ////
+
+
+//---------spinach---------
+
+
+void PlantArchitecture::initializeSpinachShoots() {
+
+    // ---- Leaf Prototype ---- //
+    //https://gardeningsg.nparks.gov.sg/page-index/edible-plants/turmeric/
+
+    LeafPrototype leaf_prototype(context_ptr->getRandomGenerator());
+    leaf_prototype.leaf_texture_file[0] = "plugins/plantarchitecture/assets/textures/SugarbeetLeaf.png";
+    leaf_prototype.leaf_aspect_ratio = 0.7;
+    leaf_prototype.midrib_fold_fraction = 0.12f;
+    leaf_prototype.longitudinal_curvature =-0.05f;  //was init 0.15
+    leaf_prototype.lateral_curvature = 0.02; //0.4f;
+    leaf_prototype.wave_period = 0.3f;
+    leaf_prototype.wave_amplitude = 0.01f;
+    leaf_prototype.subdivisions = 16;
+    leaf_prototype.unique_prototypes = 1;
+
+    // ---- Phytomer Parameters ---- //
+
+    PhytomerParameters phytomer_parameters(context_ptr->getRandomGenerator());
+
+    phytomer_parameters.internode.pitch = 0; //10;
+    phytomer_parameters.internode.phyllotactic_angle.uniformDistribution(80,120); //80,100
+    phytomer_parameters.internode.radius_initial = 0.001;
+    phytomer_parameters.internode.color = make_RGBcolor(0.4, 0.6, 0.0);
+    phytomer_parameters.internode.length_segments = 6;
+
+    phytomer_parameters.petiole.petioles_per_internode = 1;
+    phytomer_parameters.petiole.pitch.uniformDistribution(0,50); //0,10
+    phytomer_parameters.petiole.radius = 0.002;
+    phytomer_parameters.petiole.length.uniformDistribution(0.10,0.15); //0.05,0.2
+    phytomer_parameters.petiole.taper = 0.5;
+    phytomer_parameters.petiole.curvature.uniformDistribution(-30,-10); //-200,150
+    phytomer_parameters.petiole.color = make_RGBcolor(0.4, 0.6, 0.0);
+    phytomer_parameters.petiole.length_segments = 5;
+
+    phytomer_parameters.leaf.leaves_per_petiole = 1;
+    phytomer_parameters.leaf.pitch.uniformDistribution(-45,10);//5;.uniformDistribution(-30,10);  //-30,10
+    phytomer_parameters.leaf.yaw = 20; //20
+    phytomer_parameters.leaf.roll = 0; //-30
+    phytomer_parameters.leaf.leaflet_offset = 0.01;
+    phytomer_parameters.leaf.leaflet_scale = 1.0;
+    phytomer_parameters.leaf.prototype_scale = 0.25;//0.4
+    phytomer_parameters.leaf.prototype = leaf_prototype;
+
+    phytomer_parameters.peduncle.length = 0.15;
+    phytomer_parameters.peduncle.radius = 0.00075;
+    phytomer_parameters.peduncle.pitch = 35;
+    phytomer_parameters.peduncle.roll = 0;
+    phytomer_parameters.peduncle.curvature = -200;
+    phytomer_parameters.peduncle.length_segments = 5;
+    phytomer_parameters.peduncle.radial_subdivisions = 6;
+    phytomer_parameters.peduncle.color = phytomer_parameters.petiole.color;
+
+    phytomer_parameters.inflorescence.flowers_per_peduncle.uniformDistribution(1, 3);
+    phytomer_parameters.inflorescence.flower_offset = 0.2;
+    phytomer_parameters.inflorescence.pitch = 70;
+    phytomer_parameters.inflorescence.roll = 90;
+    phytomer_parameters.inflorescence.flower_prototype_scale = 0.04;
+    phytomer_parameters.inflorescence.flower_prototype_function = StrawberryFlowerPrototype;
+    phytomer_parameters.inflorescence.fruit_prototype_scale = 0.06;
+    phytomer_parameters.inflorescence.fruit_prototype_function = StrawberryFruitPrototype;
+    phytomer_parameters.inflorescence.fruit_gravity_factor_fraction = 0.65;
+
+    // ---- Shoot Parameters ---- //
+
+    ShootParameters shoot_parameters(context_ptr->getRandomGenerator());
+    shoot_parameters.phytomer_parameters = phytomer_parameters;
+
+    shoot_parameters.max_nodes = 20;
+    shoot_parameters.insertion_angle_tip = 0;  //30
+    shoot_parameters.insertion_angle_decay_rate = 0;
+    shoot_parameters.internode_length_max = 0.002;//0.15
+    shoot_parameters.internode_length_decay_rate = 0;
+    shoot_parameters.internode_length_min = 0.0005;//0.05
+    shoot_parameters.base_roll = 90; //90
+    shoot_parameters.base_yaw.uniformDistribution(-20,20);  //-20,20
+    shoot_parameters.gravitropic_curvature.uniformDistribution(-0.10,0);  //-10,0
+    shoot_parameters.tortuosity = 0;
+
+    shoot_parameters.phyllochron_min = 2;//25
+    shoot_parameters.elongation_rate_max = 0.1;
+    shoot_parameters.girth_area_factor = 2.f;
+    shoot_parameters.vegetative_bud_break_time = 1000000;
+    shoot_parameters.vegetative_bud_break_probability_min = 0.00;//0.01
+    shoot_parameters.vegetative_bud_break_probability_decay_rate = 0;//-0.04
+    shoot_parameters.flower_bud_break_probability = 1;
+    shoot_parameters.fruit_set_probability = 0.5;
+    shoot_parameters.flowers_require_dormancy = false;
+    shoot_parameters.growth_requires_dormancy = false;
+    shoot_parameters.determinate_shoot_growth = true;
+
+    shoot_parameters.defineChildShootTypes({"mainstem"},{1.0});
+
+    defineShootType("mainstem",shoot_parameters);
+
+}
+
+uint PlantArchitecture::buildSpinachPlant(const helios::vec3 &base_position) {
+
+    if (shoot_types.empty()) {
+        //automatically initialize  plant shoots
+        initializeSpinachShoots();
+    }
+
+    uint plantID = addPlantInstance(base_position, 0);
+
+    AxisRotation base_rotation = make_AxisRotation(0, context_ptr->randu(0.f, 2.f * M_PI), context_ptr->randu(0.f, 2.f * M_PI));
+    uint uID_stem = addBaseStemShoot(plantID, 1, base_rotation, 0.001, 0.004, 0.01, 0.01, 0, "mainstem");
+
+    breakPlantDormancy(plantID);
+
+    //we do not want this plant to flower - hence time to flowering is more than plant age
+    setPlantPhenologicalThresholds(plantID, 0, 1000, 5, 5, 0, 100000, 100000, true);
+
+    plant_instances.at(plantID).max_age = 45;
+
+    return plantID;
+
+}
+//---------spinach-----------
+
 void PlantArchitecture::initializePotatoShoots() {
 
 
@@ -1695,6 +1970,291 @@ uint PlantArchitecture::buildCapsicumTrellisPlant(const helios::vec3 &base_posit
     return plantID;
 
 }
+//---------------------
+void PlantArchitecture::initializeCucumber_VinenewShoots() {
+
+
+    LeafPrototype leaf_prototype(context_ptr->getRandomGenerator());
+    leaf_prototype.leaf_texture_file[0] = "plugins/plantarchitecture/assets/textures/TurmericLeaf.png";
+    leaf_prototype.leaf_aspect_ratio = 1.0;
+    leaf_prototype.midrib_fold_fraction = 0.2f;
+    leaf_prototype.longitudinal_curvature =-0.35f;  //was init 0.15
+    leaf_prototype.lateral_curvature = 0; //0.4f;
+    leaf_prototype.wave_period = 0.3f;
+    leaf_prototype.wave_amplitude = 0.01f;
+    leaf_prototype.subdivisions = 5;
+    leaf_prototype.unique_prototypes = 1;
+
+    // ---- Phytomer Parameters ---- //
+
+    PhytomerParameters phytomer_parameters(context_ptr->getRandomGenerator());
+
+    phytomer_parameters.internode.pitch = 20; //10;
+    phytomer_parameters.internode.phyllotactic_angle.uniformDistribution(80,120); //80,100
+    phytomer_parameters.internode.radius_initial = 0.001;
+    phytomer_parameters.internode.color = make_RGBcolor(0.4, 0.6, 0.0);
+    phytomer_parameters.internode.length_segments = 6;
+
+    phytomer_parameters.petiole.petioles_per_internode = 1;
+    phytomer_parameters.petiole.pitch.uniformDistribution(35,50); //0,10
+    phytomer_parameters.petiole.radius = 0.001;
+    phytomer_parameters.petiole.length.uniformDistribution(0.050,0.100); //0.05,0.2
+    phytomer_parameters.petiole.taper = 0.5;
+    phytomer_parameters.petiole.curvature.uniformDistribution(-300,-250); //-300,100
+    phytomer_parameters.petiole.color = make_RGBcolor(0.4, 0.6, 0.0);
+    phytomer_parameters.petiole.length_segments = 5;
+
+    phytomer_parameters.leaf.leaves_per_petiole = 1;
+    phytomer_parameters.leaf.pitch=5;//.uniformDistribution(-30,10);  //-30,10
+    phytomer_parameters.leaf.yaw = 20; //20
+    phytomer_parameters.leaf.roll = 0; //-30
+    phytomer_parameters.leaf.leaflet_offset = 0.01;
+    phytomer_parameters.leaf.leaflet_scale = 1.0;
+    phytomer_parameters.leaf.prototype_scale = 0.250;
+    phytomer_parameters.leaf.prototype = leaf_prototype;
+
+    phytomer_parameters.peduncle.length = 0.1;
+    phytomer_parameters.peduncle.radius = 0.00075;
+    phytomer_parameters.peduncle.pitch = 0;
+    phytomer_parameters.peduncle.roll = 90;
+    phytomer_parameters.peduncle.curvature = -600;
+    phytomer_parameters.peduncle.length_segments = 5;
+    phytomer_parameters.peduncle.radial_subdivisions = 6;
+    phytomer_parameters.peduncle.color = phytomer_parameters.petiole.color;
+
+    phytomer_parameters.inflorescence.flowers_per_peduncle=1;
+    phytomer_parameters.inflorescence.flower_offset = 0.2;
+    phytomer_parameters.inflorescence.pitch = 10;
+    phytomer_parameters.inflorescence.roll = 90;
+    phytomer_parameters.inflorescence.flower_prototype_scale = 0.02;
+    phytomer_parameters.inflorescence.flower_prototype_function = SphereFlowerPrototype;
+    phytomer_parameters.inflorescence.fruit_prototype_scale = 0.02;
+    phytomer_parameters.inflorescence.fruit_prototype_function = ElongFruitPrototype;
+    phytomer_parameters.inflorescence.fruit_gravity_factor_fraction = 0.65;
+
+    // ---- Shoot Parameters ---- //
+
+    ShootParameters shoot_parameters(context_ptr->getRandomGenerator());
+    shoot_parameters.phytomer_parameters = phytomer_parameters;
+
+    shoot_parameters.max_nodes = 45;
+    shoot_parameters.insertion_angle_tip = 0;  //30
+    shoot_parameters.insertion_angle_decay_rate = 0;
+    shoot_parameters.internode_length_max = 0.065;
+    shoot_parameters.internode_length_decay_rate = 0;
+    shoot_parameters.internode_length_min = 0.05;
+    shoot_parameters.base_roll = 90; //90
+    shoot_parameters.base_yaw.uniformDistribution(-20,20);  //-20,20
+    shoot_parameters.gravitropic_curvature.uniformDistribution(-0.10,0);  //-10,0
+    shoot_parameters.tortuosity = 0;
+
+    shoot_parameters.phyllochron_min = 2;
+    shoot_parameters.elongation_rate_max = 0.1;
+    shoot_parameters.girth_area_factor = 2.f;
+    shoot_parameters.vegetative_bud_break_time = 15;
+    shoot_parameters.vegetative_bud_break_probability_min = 0.01;
+    shoot_parameters.vegetative_bud_break_probability_decay_rate = -0.4;
+    shoot_parameters.flower_bud_break_probability = 1;
+    shoot_parameters.fruit_set_probability = 0.8;
+    shoot_parameters.flowers_require_dormancy = false;
+    shoot_parameters.growth_requires_dormancy = false;
+    shoot_parameters.determinate_shoot_growth = true;
+
+    shoot_parameters.defineChildShootTypes({"mainstem"},{1.0});
+
+    defineShootType("mainstem",shoot_parameters);
+
+}
+
+uint PlantArchitecture::buildCucumber_Vinenew(const helios::vec3 &base_position) {
+
+    if (shoot_types.empty()) {
+        //automatically initialize  plant shoots
+        initializeCucumber_VinenewShoots();
+    }
+
+    uint plantID = addPlantInstance(base_position, 0);
+
+    AxisRotation base_rotation = make_AxisRotation(0, context_ptr->randu(0.f, 2.f * M_PI), context_ptr->randu(0.f, 2.f * M_PI));
+    uint uID_stem = addBaseStemShoot(plantID, 1, base_rotation, 0.001, shoot_types.at("mainstem").internode_length_max.val(), 0.01, 0.01, 0, "mainstem");
+
+    breakPlantDormancy(plantID);
+
+    //we do not want this plant to flower - hence time to flowering is more than plant age
+    setPlantPhenologicalThresholds(plantID, 0, 40, 5, 5, 20, 100000, 100000, true);
+
+    plant_instances.at(plantID).max_age = 150;
+
+    return plantID;
+
+}
+
+//----------------------
+
+//--------cabbage ----------
+void PlantArchitecture::initializeCabbageShoots() {
+
+    LeafPrototype leaf_prototype(context_ptr->getRandomGenerator());
+    leaf_prototype.leaf_texture_file[0] = "plugins/plantarchitecture/assets/textures/RomaineLettuceLeaf.png";
+    leaf_prototype.leaf_aspect_ratio = 0.75f;
+    leaf_prototype.midrib_fold_fraction = 0.005f;
+    leaf_prototype.longitudinal_curvature.uniformDistribution(.005, 0.01);
+    leaf_prototype.lateral_curvature = -0.5f;
+    leaf_prototype.wave_period.uniformDistribution(0.1, 0.25);
+    leaf_prototype.wave_amplitude.uniformDistribution(0.05, 0.1);
+    leaf_prototype.subdivisions = 5;
+    leaf_prototype.unique_prototypes = 5;
+
+    // ---- Phytomer Parameters ---- //
+
+    PhytomerParameters phytomer_parameters(context_ptr->getRandomGenerator());
+
+    phytomer_parameters.internode.pitch = 0;
+    phytomer_parameters.internode.phyllotactic_angle = 137.5;
+    phytomer_parameters.internode.radius_initial = 0.02;
+    phytomer_parameters.internode.color = make_RGBcolor(0.402, 0.423, 0.413);
+    phytomer_parameters.internode.length_segments = 1;
+    phytomer_parameters.internode.radial_subdivisions = 10;
+
+    phytomer_parameters.petiole.petioles_per_internode = 1;
+    phytomer_parameters.petiole.pitch.uniformDistribution(0, 30);
+    phytomer_parameters.petiole.radius = 0.001;
+    phytomer_parameters.petiole.length = 0.001;
+    phytomer_parameters.petiole.length_segments = 1;
+    phytomer_parameters.petiole.radial_subdivisions = 3;
+    phytomer_parameters.petiole.color = RGB::red;
+
+    phytomer_parameters.leaf.leaves_per_petiole = 1;
+    phytomer_parameters.leaf.pitch = 40;
+    phytomer_parameters.leaf.yaw.uniformDistribution(-90, 90);
+    phytomer_parameters.leaf.roll = 0;
+    phytomer_parameters.leaf.prototype_scale.uniformDistribution(0.25, 0.35);
+    phytomer_parameters.leaf.prototype = leaf_prototype;
+
+
+    // ---- Shoot Parameters ---- //
+
+    ShootParameters shoot_parameters_mainstem(context_ptr->getRandomGenerator());
+    shoot_parameters_mainstem.phytomer_parameters = phytomer_parameters;
+    shoot_parameters_mainstem.vegetative_bud_break_probability_min = 0;
+    shoot_parameters_mainstem.phyllochron_min = 2.5;
+    shoot_parameters_mainstem.elongation_rate_max = 0.1;
+    shoot_parameters_mainstem.girth_area_factor = 0.f;
+    shoot_parameters_mainstem.gravitropic_curvature = 10;
+    shoot_parameters_mainstem.internode_length_max = 0.001;
+    shoot_parameters_mainstem.internode_length_decay_rate = 0;
+    shoot_parameters_mainstem.flowers_require_dormancy = false;
+    shoot_parameters_mainstem.growth_requires_dormancy = false;
+    shoot_parameters_mainstem.flower_bud_break_probability = 0.0;
+    shoot_parameters_mainstem.max_nodes = 20;
+
+    shoot_parameters_mainstem.phytomer_parameters.phytomer_creation_function = CabbagePhytomerCreationFunction;
+
+    defineShootType("mainstem", shoot_parameters_mainstem);
+}
+
+uint PlantArchitecture::buildCabbagePlant(const helios::vec3 &base_position) {
+
+    if (shoot_types.empty()) {
+        // automatically initialize cabbage plant shoots
+        initializeCabbageShoots();
+    }
+
+    uint plantID = addPlantInstance(base_position, 0);
+
+    uint uID_stem = addBaseStemShoot(plantID, 3, make_AxisRotation(context_ptr->randu(0.f, 0.03f * M_PI), 0.f, context_ptr->randu(0.f, 2.f * M_PI)), 0.005, 0.001, 1, 1, 0, "mainstem");
+
+    breakPlantDormancy(plantID);
+
+    setPlantPhenologicalThresholds(plantID, 0, -1, -1, -1, -1, 1000, false);
+
+    plant_instances.at(plantID).max_age = 105;
+
+    return plantID;
+}
+
+void PlantArchitecture::initializeCauliflowerShoots() {
+
+    LeafPrototype leaf_prototype(context_ptr->getRandomGenerator());
+    leaf_prototype.leaf_texture_file[0] = "plugins/plantarchitecture/assets/textures/RomaineLettuceLeaf.png";
+    leaf_prototype.leaf_aspect_ratio = 0.55f;
+    leaf_prototype.midrib_fold_fraction = 0.08f;
+    leaf_prototype.longitudinal_curvature.uniformDistribution(.005, 0.02);
+    leaf_prototype.lateral_curvature = -0.25f;
+    leaf_prototype.wave_period.uniformDistribution(0.15, 0.25);
+    leaf_prototype.wave_amplitude.uniformDistribution(0.04, 0.07);
+    leaf_prototype.subdivisions = 8;
+    leaf_prototype.unique_prototypes = 8;
+
+    // ---- Phytomer Parameters ---- //
+
+    PhytomerParameters phytomer_parameters(context_ptr->getRandomGenerator());
+
+    phytomer_parameters.internode.pitch = 0;
+    phytomer_parameters.internode.phyllotactic_angle = 137.5;
+    phytomer_parameters.internode.radius_initial = 0.02;
+    phytomer_parameters.internode.color = make_RGBcolor(0.402, 0.423, 0.413);
+    phytomer_parameters.internode.length_segments = 1;
+    phytomer_parameters.internode.radial_subdivisions = 10;
+
+    phytomer_parameters.petiole.petioles_per_internode = 1;
+    phytomer_parameters.petiole.pitch.uniformDistribution(0, 30);
+    phytomer_parameters.petiole.radius = 0.002;
+    phytomer_parameters.petiole.length = 0.04;
+    phytomer_parameters.petiole.length_segments = 1;
+    phytomer_parameters.petiole.radial_subdivisions = 3;
+    phytomer_parameters.petiole.color = RGB::green;
+
+    phytomer_parameters.leaf.leaves_per_petiole = 1;
+    phytomer_parameters.leaf.pitch = 40;
+    phytomer_parameters.leaf.yaw.uniformDistribution(-50, 50);
+    phytomer_parameters.leaf.roll = 0;
+    phytomer_parameters.leaf.prototype_scale.uniformDistribution(0.2, 0.3);
+    phytomer_parameters.leaf.prototype = leaf_prototype;
+
+
+    // ---- Shoot Parameters ---- //
+
+    ShootParameters shoot_parameters_mainstem(context_ptr->getRandomGenerator());
+    shoot_parameters_mainstem.phytomer_parameters = phytomer_parameters;
+    shoot_parameters_mainstem.vegetative_bud_break_probability_min = 0;
+    shoot_parameters_mainstem.phyllochron_min = 2.5;
+    shoot_parameters_mainstem.elongation_rate_max = 0.1;
+    shoot_parameters_mainstem.girth_area_factor = 0.f;
+    shoot_parameters_mainstem.gravitropic_curvature = 10;
+    shoot_parameters_mainstem.internode_length_max = 0.01;
+    shoot_parameters_mainstem.internode_length_decay_rate = 0;
+    shoot_parameters_mainstem.flowers_require_dormancy = false;
+    shoot_parameters_mainstem.growth_requires_dormancy = false;
+    shoot_parameters_mainstem.flower_bud_break_probability = 0.0;
+    shoot_parameters_mainstem.max_nodes = 10;
+
+    shoot_parameters_mainstem.phytomer_parameters.phytomer_creation_function = CauliflowerPhytomerCreationFunction;
+
+    defineShootType("mainstem", shoot_parameters_mainstem);
+}
+
+uint PlantArchitecture::buildCauliflowerPlant(const helios::vec3 &base_position) {
+
+    if (shoot_types.empty()) {
+        // automatically initialize cauliflower plant shoots
+        initializeCauliflowerShoots();
+    }
+
+    uint plantID = addPlantInstance(base_position, 0);
+
+    uint uID_stem = addBaseStemShoot(plantID, 3, make_AxisRotation(context_ptr->randu(0.f, 0.03f * M_PI), 0.f, context_ptr->randu(0.f, 2.f * M_PI)), 0.005, 0.001, 1, 1, 0, "mainstem");
+
+    breakPlantDormancy(plantID);
+
+    setPlantPhenologicalThresholds(plantID, 0, -1, -1, -1, -1, 1000, false);
+
+    plant_instances.at(plantID).max_age = 70;
+
+    return plantID;
+}
+
+//--------------
 
 void PlantArchitecture::initializeCucumber_VineShoots() {
 
@@ -1774,7 +2334,7 @@ void PlantArchitecture::initializeCucumber_VineShoots() {
     shoot_parameters.tortuosity = 0;
 
     shoot_parameters.phyllochron_min = 2;
-    shoot_parameters.elongation_rate_max = 0.1;
+    shoot_parameters.elongation_rate_max = 0.2;
     shoot_parameters.girth_area_factor = 2.f;
     shoot_parameters.vegetative_bud_break_time = 15;
     shoot_parameters.vegetative_bud_break_probability_min = 0.01;
@@ -4358,6 +4918,125 @@ uint PlantArchitecture::buildTomatoPlant(const helios::vec3 &base_position) {
     return plantID;
 
 }
+//------------------tomatonew
+void PlantArchitecture::initializeTomatonewShoots() {
+
+    // ---- Leaf Prototype ---- //
+
+    LeafPrototype leaf_prototype(context_ptr->getRandomGenerator());
+    leaf_prototype.leaf_texture_file[0] = "plugins/plantarchitecture/assets/textures/TomatoLeaf_centered.png";
+    leaf_prototype.leaf_aspect_ratio = 0.55f;
+    leaf_prototype.midrib_fold_fraction = 0.1f;
+    leaf_prototype.longitudinal_curvature.uniformDistribution(-0.45, -0.2f);
+    leaf_prototype.lateral_curvature = -0.3f;
+    leaf_prototype.wave_period = 0.35f;
+    leaf_prototype.wave_amplitude = 0.08f;
+    leaf_prototype.subdivisions = 6;
+    leaf_prototype.unique_prototypes = 5;
+
+    // ---- Phytomer Parameters ---- //
+
+    PhytomerParameters phytomer_parameters(context_ptr->getRandomGenerator());
+
+    phytomer_parameters.internode.pitch = 10;
+    phytomer_parameters.internode.phyllotactic_angle.uniformDistribution(145, 215);
+    phytomer_parameters.internode.radius_initial = 0.001;
+    phytomer_parameters.internode.color = make_RGBcolor(0.213, 0.270, 0.056);
+    phytomer_parameters.internode.length_segments = 1;
+
+    phytomer_parameters.petiole.petioles_per_internode = 1;
+    phytomer_parameters.petiole.pitch.uniformDistribution(45,60);
+    phytomer_parameters.petiole.radius = 0.002;
+    phytomer_parameters.petiole.length = 0.2;
+    phytomer_parameters.petiole.taper = 0.15;
+    phytomer_parameters.petiole.curvature.uniformDistribution(-150,-50);
+    phytomer_parameters.petiole.color = phytomer_parameters.internode.color;
+    phytomer_parameters.petiole.length_segments = 5;
+
+    phytomer_parameters.leaf.leaves_per_petiole = 7;
+    phytomer_parameters.leaf.pitch.uniformDistribution(-30, 5);
+    phytomer_parameters.leaf.yaw = 10;
+    phytomer_parameters.leaf.roll = 0;
+    phytomer_parameters.leaf.leaflet_offset = 0.15;
+    phytomer_parameters.leaf.leaflet_scale = 0.85;
+    phytomer_parameters.leaf.prototype_scale.uniformDistribution(0.12,0.2);
+    phytomer_parameters.leaf.prototype = leaf_prototype;
+
+    phytomer_parameters.peduncle.length = 0.16;
+    phytomer_parameters.peduncle.radius = 0.0015;
+    phytomer_parameters.peduncle.pitch = 20;
+    phytomer_parameters.peduncle.roll = 0;
+    phytomer_parameters.peduncle.curvature = -700;
+    phytomer_parameters.peduncle.color = phytomer_parameters.internode.color;
+    phytomer_parameters.peduncle.length_segments = 5;
+    phytomer_parameters.peduncle.radial_subdivisions = 8;
+
+    phytomer_parameters.inflorescence.flowers_per_peduncle = 8;
+    phytomer_parameters.inflorescence.flower_offset = 0.15;
+    phytomer_parameters.inflorescence.pitch = 90;
+    phytomer_parameters.inflorescence.roll.uniformDistribution(-30,30);
+    phytomer_parameters.inflorescence.flower_prototype_scale = 0.03;
+    phytomer_parameters.inflorescence.flower_prototype_function = TomatoFlowerPrototype;
+    phytomer_parameters.inflorescence.fruit_prototype_scale = 0.08;
+    phytomer_parameters.inflorescence.fruit_prototype_function = TomatoFruitPrototype;
+    phytomer_parameters.inflorescence.fruit_gravity_factor_fraction = 0.5;
+
+    // ---- Shoot Parameters ---- //
+
+    ShootParameters shoot_parameters(context_ptr->getRandomGenerator());
+    shoot_parameters.phytomer_parameters = phytomer_parameters;
+    shoot_parameters.phytomer_parameters.phytomer_creation_function = TomatoPhytomerCreationFunction;
+
+    shoot_parameters.max_nodes = 22;
+    shoot_parameters.insertion_angle_tip = 30;
+    shoot_parameters.insertion_angle_decay_rate = 0;
+    shoot_parameters.internode_length_max = 0.04;
+    shoot_parameters.internode_length_min = 0.0;
+    shoot_parameters.internode_length_decay_rate = 0;
+    shoot_parameters.base_roll = 90;
+    shoot_parameters.base_yaw.uniformDistribution(-20,20);
+    shoot_parameters.gravitropic_curvature = -200;
+    shoot_parameters.tortuosity = 3;
+
+    shoot_parameters.phyllochron_min = 2;
+    shoot_parameters.elongation_rate_max = 0.1;
+    shoot_parameters.girth_area_factor = 3.f;
+    shoot_parameters.vegetative_bud_break_time = 10;
+    shoot_parameters.vegetative_bud_break_probability_min = 0.15;
+    shoot_parameters.vegetative_bud_break_probability_decay_rate = -0.5;
+    shoot_parameters.flower_bud_break_probability = 0.5;
+    shoot_parameters.fruit_set_probability = 0.5;
+    shoot_parameters.flowers_require_dormancy = false;
+    shoot_parameters.growth_requires_dormancy = false;
+    shoot_parameters.determinate_shoot_growth = true;
+
+    shoot_parameters.defineChildShootTypes({"mainstem"},{1.0});
+
+    defineShootType("mainstem",shoot_parameters);
+
+}
+
+uint PlantArchitecture::buildTomatonewPlant(const helios::vec3 &base_position) {
+
+    if (shoot_types.empty()) {
+        //automatically initialize tomato plant shoots
+        initializeTomatonewShoots();
+    }
+
+    uint plantID = addPlantInstance(base_position, 0);
+
+    AxisRotation base_rotation = make_AxisRotation(0, context_ptr->randu(0.f, 2.f * M_PI), context_ptr->randu(0.f, 2.f * M_PI));
+    uint uID_stem = addBaseStemShoot(plantID, 1, base_rotation, 0.002, 0.06, 0.01, 0.01, 0, "mainstem");
+
+    breakPlantDormancy(plantID);
+
+    setPlantPhenologicalThresholds(plantID, 0, 40, 5, 5, 30, 1000, false);
+
+    plant_instances.at(plantID).max_age = 140;
+
+    return plantID;
+
+}
 
 void PlantArchitecture::initializeCherryTomatoShoots() {
 
@@ -4780,6 +5459,8 @@ uint PlantArchitecture::buildTurmericPlant(const helios::vec3 &base_position) {
     return plantID;
 
 }
+
+
 
 void PlantArchitecture::initializeWalnutTreeShoots(){
 

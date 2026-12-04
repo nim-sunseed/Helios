@@ -66,6 +66,10 @@ uint OliveFlowerPrototype( helios::Context* context_ptr, uint subdivisions, bool
 void OlivePhytomerCreationFunction( std::shared_ptr<Phytomer> phytomer, uint shoot_node_index, uint parent_shoot_node_index, uint shoot_max_nodes, float plant_age );
 void OlivePhytomerCallbackFunction( std::shared_ptr<Phytomer> phytomer );
 
+void CabbagePhytomerCreationFunction(std::shared_ptr<Phytomer> phytomer, uint shoot_node_index, uint parent_shoot_node_index, uint shoot_max_nodes, float plant_age);
+
+void CauliflowerPhytomerCreationFunction(std::shared_ptr<Phytomer> phytomer, uint shoot_node_index, uint parent_shoot_node_index, uint shoot_max_nodes, float plant_age);
+
 uint PistachioFruitPrototype( helios::Context* context_ptr, uint subdivisions );
 uint PistachioFlowerPrototype( helios::Context* context_ptr, uint subdivisions, bool flower_is_open=false );
 void PistachioPhytomerCreationFunction( std::shared_ptr<Phytomer> phytomer, uint shoot_node_index, uint parent_shoot_node_index, uint shoot_max_nodes, float plant_age );
