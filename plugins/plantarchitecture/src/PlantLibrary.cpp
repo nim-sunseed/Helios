@@ -1594,7 +1594,7 @@ void PlantArchitecture::initializeSpinachShoots() {
     leaf_prototype.lateral_curvature = 0.02; //0.4f;
     leaf_prototype.wave_period = 0.3f;
     leaf_prototype.wave_amplitude = 0.01f;
-    leaf_prototype.subdivisions = 16;
+    leaf_prototype.subdivisions = 4;
     leaf_prototype.unique_prototypes = 1;
 
     // ---- Phytomer Parameters ---- //
@@ -1614,7 +1614,7 @@ void PlantArchitecture::initializeSpinachShoots() {
     phytomer_parameters.petiole.taper = 0.5;
     phytomer_parameters.petiole.curvature.uniformDistribution(-30,-10); //-200,150
     phytomer_parameters.petiole.color = make_RGBcolor(0.4, 0.6, 0.0);
-    phytomer_parameters.petiole.length_segments = 5;
+    phytomer_parameters.petiole.length_segments = 3;
 
     phytomer_parameters.leaf.leaves_per_petiole = 1;
     phytomer_parameters.leaf.pitch.uniformDistribution(-45,10);//5;.uniformDistribution(-30,10);  //-30,10
